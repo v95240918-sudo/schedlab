@@ -1,5 +1,6 @@
 
 import { simulateSRTF } from "./algorithms/srtf.js";
+import { simulatePriority } from "./algorithms/priority.js";
 
 import { calculateMetrics } from "./services/metrics.js";
 
@@ -46,6 +47,8 @@ const processes = [
 
 const runSRTFButton = document.getElementById("run-srtf");
 
+const runPriorityButton = document.getElementById("run-priority");
+
 const ganttContainer = document.getElementById("gantt-container");
 
 const resultsContainer = document.getElementById("results-container");
@@ -54,15 +57,23 @@ const averageTurnaround = document.getElementById("average-turnaround");
 
 const averageWaiting = document.getElementById("average-waiting");
 
+const algorithmDescription = document.getElementById(
+    "result-algorithm-description"
+);
+
+const algorithmBadge = document.getElementById(
+    "result-algorithm-badge"
+);
+
 
 // ======================================
-// EXECUÇÃO DO SRTF
+// EXECUÇÃO GERAL DA SIMULAÇÃO
 // ======================================
 
-function executeSRTF() {
+function executeSimulation(algorithm, description) {
 
-    // Executa o algoritmo SRTF
-    const result = simulateSRTF(processes);
+    // Executa o algoritmo selecionado
+    const result = algorithm(processes);
 
     // Calcula as métricas dos processos
     const metrics = calculateMetrics(result.processes);
@@ -86,6 +97,11 @@ function executeSRTF() {
     // Atualiza o tempo médio de espera
     averageWaiting.textContent =
         metrics.averageWaitingTime.toFixed(2) + " u.t.";
+
+    // Atualiza a identificação do algoritmo
+    algorithmDescription.textContent = description;
+
+    algorithmBadge.textContent = result.algorithm.toUpperCase();
 }
 
 
@@ -93,12 +109,39 @@ function executeSRTF() {
 // EVENTOS DA INTERFACE
 // ======================================
 
+// Executa SRTF
 if (runSRTFButton) {
 
-    runSRTFButton.addEventListener("click", executeSRTF);
+    runSRTFButton.addEventListener("click", () => {
+
+        executeSimulation(
+            simulateSRTF,
+            "Algoritmo: Shortest Remaining Time First (SRTF)."
+        );
+
+    });
 
 } else {
 
     console.error("Botão de execução SRTF não encontrado.");
+
+}
+
+
+// Executa Prioridade Preemptivo
+if (runPriorityButton) {
+
+    runPriorityButton.addEventListener("click", () => {
+
+        executeSimulation(
+            simulatePriority,
+            "Algoritmo: Escalonamento por Prioridade Preemptivo."
+        );
+
+    });
+
+} else {
+
+    console.error("Botão de execução Prioridade não encontrado.");
 
 }

@@ -267,8 +267,12 @@
                             permitindo interrupções.
                         </p>
 
-                        <a href="#processos" class="algorithm-link">
-                            Configurar simulação <span>→</span>
+                        <a
+                            href="#simulation"
+                            class="algorithm-link"
+                            id="run-priority"
+                        >
+                            Executar Prioridade <span>→</span>
                         </a>
 
                     </article>
@@ -393,7 +397,7 @@
             </section>
 
 
-            <!-- RESULTADOS DA SIMULAÇÃO SRTF -->
+            <!-- RESULTADOS DA SIMULAÇÃO -->
             <section
                 class="content-section simulation-section"
                 id="simulation"
@@ -405,14 +409,17 @@
 
                         <h2>Resultado da simulação</h2>
 
-                        <p>
-                            Algoritmo: Shortest Remaining Time First (SRTF).
+                        <p id="result-algorithm-description">
+                            Selecione um algoritmo para visualizar os resultados.
                         </p>
 
                     </div>
 
-                    <span class="data-badge">
-                        SRTF
+                    <span
+                        class="data-badge"
+                        id="result-algorithm-badge"
+                    >
+                        AGUARDANDO
                     </span>
 
                 </div>
@@ -464,7 +471,7 @@
                     >
 
                         <div class="empty-state">
-                            Clique em "Executar SRTF" para iniciar a simulação.
+                            Execute um algoritmo para visualizar o gráfico.
                         </div>
 
                     </div>
