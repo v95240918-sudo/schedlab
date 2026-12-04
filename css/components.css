@@ -1,10 +1,12 @@
 
 /* =========================================
    SCHEDLAB - COMPONENTES DA SIMULAÇÃO
-   ========================================= */
+========================================= */
 
 
-/* PAINEL DE SIMULAÇÃO */
+/* =========================================
+   PAINEL DE SIMULAÇÃO
+========================================= */
 
 .simulation-section {
     padding-top: 15px;
@@ -49,7 +51,9 @@
 }
 
 
-/* PAINÉIS DE RESULTADOS */
+/* =========================================
+   PAINÉIS DE RESULTADOS
+========================================= */
 
 .result-panel {
     background: var(--surface);
@@ -73,133 +77,156 @@
 
 
 /* =========================================
-   GRÁFICO DE GANTT
-   ========================================= */
+   GRÁFICO DE ESCALONAMENTO
+   MODELO POR LINHAS DE PROCESSOS
+========================================= */
 
-.gantt-wrapper {
-    overflow-x: auto;
-    padding: 10px 0 25px;
-}
-
-.gantt-chart {
-    display: flex;
+.gantt-lanes-chart {
     width: 100%;
-    min-width: 650px;
-    height: 90px;
-    gap: 3px;
+    overflow-x: auto;
+    padding: 20px 10px 30px;
+    box-sizing: border-box;
 }
 
-.gantt-segment {
-    flex-basis: 0;
-    min-width: 0;
-    border-radius: 7px;
+.gantt-lanes-rows {
+    min-width: 650px;
+}
+
+.gantt-lane {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    align-items: center;
+    min-height: 58px;
+    border-bottom: 1px solid var(--border);
+}
+
+.gantt-lane-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary, #f1f5f9);
+    text-align: center;
+    padding: 10px 5px;
+}
+
+.gantt-lane-track {
+    position: relative;
+    height: 38px;
+    border-left: 1px solid #64748b;
+
+    background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(5% - 1px),
+        rgba(148, 163, 184, 0.13) calc(5% - 1px),
+        rgba(148, 163, 184, 0.13) 5%
+    );
+}
+
+.gantt-lane-segment {
+    position: absolute;
+    top: 4px;
+    height: 30px;
 
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
 
-    color: white;
     overflow: hidden;
+    box-sizing: border-box;
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 2px;
+
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+
     transition: filter .2s;
 }
 
-.gantt-segment:hover {
+.gantt-lane-segment:hover {
     filter: brightness(1.2);
+    z-index: 2;
 }
 
-.gantt-segment strong {
-    font-size: 14px;
-    text-align: center;
-    white-space: nowrap;
+.gantt-lane-segment.process-segment {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
-.gantt-segment span {
-    font-size: 10px;
-    white-space: nowrap;
-}
-
-
-/* SEGMENTOS COMPACTOS */
-
-.gantt-segment.compact {
-    gap: 0;
-    padding: 2px;
-}
-
-.gantt-segment.compact strong {
-    font-size: 9px;
-    white-space: nowrap;
-    overflow: hidden;
-}
-
-.gantt-segment.compact span {
-    display: none;
-}
-
-
-/* CORES DOS PROCESSOS */
-
-.gantt-segment.process-t1 {
-    background: #347fdb;
-}
-
-.gantt-segment.process-t2 {
-    background: #865bc7;
-}
-
-.gantt-segment.process-t3 {
-    background: #159c85;
-}
-
-.gantt-segment.process-t4 {
-    background: #b77a29;
-}
-
-
-/* CPU OCIOSA */
-
-.gantt-segment.idle {
-    background: #475569;
-}
-
-
-/* TROCA DE CONTEXTO */
-
-.gantt-segment.context-switch {
+.gantt-lane-segment.idle-segment {
     background: #64748b;
-    border: 1px dashed #cbd5e1;
+    color: #ffffff;
+}
+
+.gantt-lane-segment.context-switch-segment {
+    background: #cbd5e1;
+    color: #1e293b;
+    border: 1px solid #64748b;
+}
+
+.gantt-lane.cpu-lane {
+    background: rgba(148, 163, 184, 0.05);
 }
 
 
 /* =========================================
-   LINHA DO TEMPO
-   ========================================= */
+   EIXO HORIZONTAL DO TEMPO
+========================================= */
 
-.gantt-timeline {
-    position: relative;
-    display: block;
-
-    width: 100%;
+.gantt-lane-timeline {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
     min-width: 650px;
-    height: 25px;
     margin-top: 12px;
+}
+
+.gantt-lane-ruler {
+    position: relative;
+    height: 32px;
+    border-top: 2px solid #94a3b8;
+    margin-right: 4px;
+}
+
+.gantt-lane-tick {
+    position: absolute;
+    top: 5px;
+    transform: translateX(-50%);
 
     color: var(--muted);
-    font-size: 10px;
-}
-
-.gantt-tick {
-    position: absolute;
-    top: 0;
-
+    font-size: 11px;
     white-space: nowrap;
-    transform: translateX(-50%);
+}
+
+.gantt-lane-tick::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -8px;
+    height: 6px;
+    border-left: 1px solid #94a3b8;
+}
+
+.gantt-lane-tick.first-tick {
+    transform: translateX(0);
+}
+
+.gantt-lane-tick.first-tick::before {
+    left: 0;
+}
+
+.gantt-lane-tick.last-tick {
+    transform: translateX(-100%);
+}
+
+.gantt-lane-tick.last-tick::before {
+    left: 100%;
 }
 
 
-/* MENSAGENS DE ESPERA */
+/* =========================================
+   MENSAGENS DE ESPERA
+========================================= */
 
 .empty-state {
     text-align: center;
@@ -211,7 +238,7 @@
 
 /* =========================================
    GERENCIAMENTO DE PROCESSOS
-   ========================================= */
+========================================= */
 
 #processos .result-panel {
     overflow: visible;
@@ -336,14 +363,18 @@
 }
 
 
-/* CONFIGURAÇÕES ROUND ROBIN */
+/* =========================================
+   CONFIGURAÇÕES ROUND ROBIN
+========================================= */
 
 #processos .result-panel:nth-of-type(2) .process-form-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 
-/* TABELA DE PROCESSOS */
+/* =========================================
+   TABELA DE PROCESSOS
+========================================= */
 
 #processos .table-container {
     width: 100%;
@@ -422,7 +453,9 @@
 }
 
 
-/* AÇÕES DA TABELA */
+/* =========================================
+   AÇÕES DA TABELA
+========================================= */
 
 #processos .process-actions {
     display: flex;
@@ -449,7 +482,7 @@
 
 /* =========================================
    RESPONSIVIDADE
-   ========================================= */
+========================================= */
 
 @media (max-width: 900px) {
 
@@ -470,8 +503,20 @@
         padding: 16px;
     }
 
-    .gantt-wrapper {
-        padding-bottom: 15px;
+    .gantt-lanes-chart {
+        padding: 15px 5px 25px;
+    }
+
+    .gantt-lane {
+        grid-template-columns: 48px minmax(0, 1fr);
+    }
+
+    .gantt-lane-name {
+        font-size: 11px;
+    }
+
+    .gantt-lane-timeline {
+        grid-template-columns: 48px minmax(0, 1fr);
     }
 
     #processos .process-form-grid,

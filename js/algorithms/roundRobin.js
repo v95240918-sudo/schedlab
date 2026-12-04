@@ -24,11 +24,19 @@ export function simulateRoundRobin(
     quantum = 15,
     contextSwitch = 4
 ) {
-    const tasks = processes.map(process => ({
+    // Cria cópias dos processos
+    const originalOrder = processes.map((process, index) => ({
         ...process,
+        originalIndex: index,
         remainingTime: process.burstTime,
         completionTime: null
     }));
+
+    // Ordena pela chegada, mantendo a ordem original em caso de empate
+    const tasks = [...originalOrder].sort((a, b) =>
+        a.arrivalTime - b.arrivalTime ||
+        a.originalIndex - b.originalIndex
+    );
 
     const segments = [];
     const readyQueue = [];
@@ -49,18 +57,19 @@ export function simulateRoundRobin(
             currentIndex++;
         }
 
-        // Se não houver processo pronto, a CPU fica ociosa
+        // Se não houver processo pronto, avança até a próxima chegada
         if (readyQueue.length === 0) {
+            const nextArrival = tasks[currentIndex].arrivalTime;
 
             addSegment(
                 segments,
                 "CPU Ociosa",
                 currentTime,
-                currentTime + 1,
+                nextArrival,
                 "idle"
             );
 
-            currentTime++;
+            currentTime = nextArrival;
             continue;
         }
 
@@ -108,7 +117,7 @@ export function simulateRoundRobin(
         selected.remainingTime -= executionTime;
         currentTime += executionTime;
 
-        // Adiciona novos processos que chegaram durante a execução
+        // Adiciona processos que chegaram durante a execução
         while (
             currentIndex < tasks.length &&
             tasks[currentIndex].arrivalTime <= currentTime
@@ -132,12 +141,16 @@ export function simulateRoundRobin(
     return {
         algorithm: "Round Robin",
         segments,
-        processes: tasks.map(process => ({
-            id: process.id,
-            arrivalTime: process.arrivalTime,
-            burstTime: process.burstTime,
-            priority: process.priority,
-            completionTime: process.completionTime
-        }))
+
+        // Retorna os processos na ordem original
+        processes: originalOrder
+            .sort((a, b) => a.originalIndex - b.originalIndex)
+            .map(process => ({
+                id: process.id,
+                arrivalTime: process.arrivalTime,
+                burstTime: process.burstTime,
+                priority: process.priority,
+                completionTime: process.completionTime
+            }))
     };
 }

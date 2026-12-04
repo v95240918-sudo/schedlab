@@ -7,97 +7,199 @@ export function renderGanttChart(segments, container) {
         return;
     }
 
-    const chart = document.createElement("div");
-    chart.className = "gantt-chart";
+    const totalTime = Math.max(
+        ...segments.map(segment => segment.endTime)
+    );
 
-    const timeline = document.createElement("div");
-    timeline.className = "gantt-timeline";
-
-    const totalTime = segments[segments.length - 1].endTime;
-
-    // Criação dos blocos do gráfico
-    segments.forEach(segment => {
-        const block = document.createElement("div");
-
-        const duration = segment.endTime - segment.startTime;
-
-        let className = "gantt-segment";
-        let label = segment.processId;
-
-        if (segment.type === "idle") {
-            className += " idle";
-            label = "CPU Ociosa";
-
-        } else if (segment.type === "context-switch") {
-            className += " context-switch";
-            label = "Troca de Contexto";
-
-        } else {
-            className += ` process-${segment.processId.toLowerCase()}`;
-        }
-
-        // Abreviações para segmentos estreitos
-        if (duration <= 5) {
-            className += " compact";
-
-            if (segment.type === "context-switch") {
-                label = "TC";
-            } else if (segment.type === "idle") {
-                label = "OC";
-            }
-        }
-
-        block.className = className;
-        block.style.flexGrow = duration;
-        block.style.flexBasis = "0";
-        block.style.minWidth = "0";
-
-        block.title =
-            `${label}: ${segment.startTime} até ${segment.endTime} (${duration} u.t.)`;
-
-        const name = document.createElement("strong");
-        name.textContent = label;
-
-        const durationLabel = document.createElement("span");
-        durationLabel.textContent = `${duration} u.t.`;
-
-        block.appendChild(name);
-        block.appendChild(durationLabel);
-
-        chart.appendChild(block);
-    });
-
-    // Criação dos horários da linha do tempo
-    function addTick(time, position) {
-        const tick = document.createElement("span");
-
-        tick.className = "gantt-tick";
-        tick.textContent = time;
-
-        tick.style.left = `${(time / totalTime) * 100}%`;
-
-        if (position === "first") {
-            tick.style.transform = "translateX(0)";
-        } else if (position === "last") {
-            tick.style.transform = "translateX(-100%)";
-        } else {
-            tick.style.transform = "translateX(-50%)";
-        }
-
-        timeline.appendChild(tick);
+    if (totalTime <= 0) {
+        container.textContent = "Não há intervalos para exibir.";
+        return;
     }
 
-    addTick(segments[0].startTime, "first");
+    // Identifica os processos da simulação
+    const processIds = [
+        ...new Set(
+            segments
+                .filter(segment =>
+                    segment.type !== "idle" &&
+                    segment.type !== "context-switch"
+                )
+                .map(segment => segment.processId)
+        )
+    ].sort((a, b) =>
+        a.localeCompare(b, undefined, { numeric: true })
+    );
 
-    segments.forEach((segment, index) => {
-        const isLast = index === segments.length - 1;
+    // Define uma cor consistente para cada processo
+    function getProcessColor(processId) {
+        const number = Number(processId.replace(/\D/g, "")) || 1;
+        const hue = (number * 67) % 360;
 
-        addTick(
-            segment.endTime,
-            isLast ? "last" : "middle"
+        return `hsl(${hue}, 65%, 52%)`;
+    }
+
+    // Define o intervalo das marcações do tempo
+    function getTickInterval(time) {
+        if (time <= 20) return 1;
+        if (time <= 100) return 5;
+        if (time <= 250) return 10;
+        if (time <= 500) return 20;
+
+        return 50;
+    }
+
+    const tickInterval = getTickInterval(totalTime);
+    const tickStepPercent = (tickInterval / totalTime) * 100;
+
+    // Estrutura principal
+    const chart = document.createElement("div");
+    chart.className = "gantt-lanes-chart";
+
+    const rows = document.createElement("div");
+    rows.className = "gantt-lanes-rows";
+
+    // Cria uma linha do gráfico
+    function createLane(label, laneSegments, isCpuLane = false) {
+        const row = document.createElement("div");
+        row.className = "gantt-lane";
+
+        if (isCpuLane) {
+            row.classList.add("cpu-lane");
+        }
+
+        const name = document.createElement("div");
+        name.className = "gantt-lane-name";
+        name.textContent = label;
+
+        const track = document.createElement("div");
+        track.className = "gantt-lane-track";
+
+        // Grade vertical sincronizada com o eixo do tempo
+        track.style.backgroundImage = `
+            repeating-linear-gradient(
+                to right,
+                transparent 0,
+                transparent calc(${tickStepPercent}% - 1px),
+                rgba(148, 163, 184, 0.18) calc(${tickStepPercent}% - 1px),
+                rgba(148, 163, 184, 0.18) ${tickStepPercent}%
+            )
+        `;
+
+        laneSegments.forEach(segment => {
+            const block = document.createElement("div");
+
+            const duration = segment.endTime - segment.startTime;
+
+            const left = (segment.startTime / totalTime) * 100;
+            const width = (duration / totalTime) * 100;
+
+            block.className = "gantt-lane-segment";
+
+            block.style.left = `${left}%`;
+            block.style.width = `${width}%`;
+
+            let description = "";
+
+            if (segment.type === "idle") {
+                block.classList.add("idle-segment");
+                block.textContent = "OC";
+                description = "CPU Ociosa";
+
+            } else if (segment.type === "context-switch") {
+                block.classList.add("context-switch-segment");
+                block.textContent = "TC";
+                description = "Troca de Contexto";
+
+            } else {
+                block.classList.add("process-segment");
+
+                block.style.backgroundColor =
+                    getProcessColor(segment.processId);
+
+                block.textContent = segment.processId;
+                description = segment.processId;
+            }
+
+            block.title =
+                `${description}: ${segment.startTime} até ${segment.endTime} ` +
+                `(${duration} u.t.)`;
+
+            track.appendChild(block);
+        });
+
+        row.appendChild(name);
+        row.appendChild(track);
+
+        rows.appendChild(row);
+    }
+
+    // Linha da CPU: ociosidade e trocas de contexto
+    const specialSegments = segments.filter(segment =>
+        segment.type === "idle" ||
+        segment.type === "context-switch"
+    );
+
+    if (specialSegments.length > 0) {
+        createLane("CPU", specialSegments, true);
+    }
+
+    // Uma linha exclusiva para cada processo
+    processIds.forEach(processId => {
+        const processSegments = segments.filter(segment =>
+            segment.processId === processId &&
+            segment.type !== "idle" &&
+            segment.type !== "context-switch"
         );
+
+        createLane(processId, processSegments);
     });
 
+    // Eixo horizontal do tempo
+    const timelineRow = document.createElement("div");
+    timelineRow.className = "gantt-lane-timeline";
+
+    const timelineLabel = document.createElement("div");
+    timelineLabel.className = "gantt-lane-name";
+    timelineLabel.textContent = "Tempo";
+
+    const ruler = document.createElement("div");
+    ruler.className = "gantt-lane-ruler";
+
+    // Gera as marcações numéricas
+    const ticks = [];
+
+    for (let time = 0; time <= totalTime; time += tickInterval) {
+        ticks.push(time);
+    }
+
+    // Garante que o instante final seja exibido
+    if (ticks[ticks.length - 1] !== totalTime) {
+        ticks.push(totalTime);
+    }
+
+    ticks.forEach(time => {
+        const tick = document.createElement("span");
+
+        tick.className = "gantt-lane-tick";
+        tick.textContent = time;
+        tick.style.left = `${(time / totalTime) * 100}%`;
+
+        if (time === 0) {
+            tick.classList.add("first-tick");
+        }
+
+        if (time === totalTime) {
+            tick.classList.add("last-tick");
+        }
+
+        ruler.appendChild(tick);
+    });
+
+    timelineRow.appendChild(timelineLabel);
+    timelineRow.appendChild(ruler);
+
+    chart.appendChild(rows);
+    chart.appendChild(timelineRow);
+
     container.appendChild(chart);
-    container.appendChild(timeline);
 }
