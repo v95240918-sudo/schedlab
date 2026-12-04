@@ -1,22 +1,30 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="SchedLab - Simulador de algoritmos de escalonamento de processos.">
+
     <title>SchedLab | CPU Scheduling Simulator</title>
 
+    <!-- Estilos -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
 </head>
+
 <body>
 
     <div class="app-container">
 
         <!-- MENU LATERAL -->
         <aside class="sidebar">
+
             <div class="brand">
                 <div class="brand-icon">S</div>
+
                 <div>
                     <h2>SchedLab</h2>
                     <span>CPU SCHEDULING</span>
@@ -24,6 +32,7 @@
             </div>
 
             <nav class="navigation">
+
                 <span class="nav-label">MENU PRINCIPAL</span>
 
                 <a href="#dashboard" class="nav-item active">
@@ -38,12 +47,14 @@
                     <span>◈</span> Simuladores
                 </a>
 
-                <a href="#comparativo" class="nav-item">
-                    <span>▥</span> Comparativo
+                <a href="#simulation" class="nav-item">
+                    <span>▥</span> Resultados
                 </a>
+
             </nav>
 
             <div class="sidebar-bottom">
+
                 <div class="system-status">
                     <span class="status-dot"></span>
                     Sistema operacional
@@ -51,13 +62,18 @@
                 </div>
 
                 <div class="version">SCHEDLAB v1.0.0</div>
+
             </div>
+
         </aside>
+
 
         <!-- CONTEÚDO PRINCIPAL -->
         <main class="main-content" id="dashboard">
 
+            <!-- CABEÇALHO -->
             <header class="topbar">
+
                 <div>
                     <span class="breadcrumb">Início / Dashboard</span>
                     <h1>Dashboard</h1>
@@ -67,129 +83,252 @@
                     <span class="online-indicator"></span>
                     <span>Simulador local</span>
                 </div>
+
             </header>
 
+
+            <!-- BOAS-VINDAS -->
             <section class="welcome-section">
+
                 <div>
-                    <span class="eyebrow">CENTRAL DE ESCALONAMENTO</span>
-                    <h2>Bem-vindo ao <span>SchedLab.</span></h2>
+
+                    <span class="eyebrow">
+                        CENTRAL DE ESCALONAMENTO
+                    </span>
+
+                    <h2>
+                        Bem-vindo ao <span>SchedLab.</span>
+                    </h2>
+
                     <p>
                         Simule, analise e compare algoritmos de escalonamento
                         de processos de um sistema operacional.
                     </p>
+
                 </div>
 
                 <div class="cpu-decoration">
+
                     <div class="cpu-chip">CPU</div>
-                    <span>PROCESSOR<br>SCHEDULING</span>
+
+                    <span>
+                        PROCESSOR<br>
+                        SCHEDULING
+                    </span>
+
                 </div>
+
             </section>
+
 
             <!-- INDICADORES -->
             <section class="stats-grid">
 
                 <article class="stat-card">
+
                     <div class="stat-icon blue">▤</div>
-                    <span class="stat-label">Processos cadastrados</span>
+
+                    <span class="stat-label">
+                        Processos cadastrados
+                    </span>
+
                     <strong class="stat-value">04</strong>
-                    <span class="stat-description">Conjunto inicial da avaliação</span>
+
+                    <span class="stat-description">
+                        Conjunto inicial da avaliação
+                    </span>
+
                 </article>
 
+
                 <article class="stat-card">
+
                     <div class="stat-icon purple">◈</div>
-                    <span class="stat-label">Algoritmos disponíveis</span>
+
+                    <span class="stat-label">
+                        Algoritmos disponíveis
+                    </span>
+
                     <strong class="stat-value">03</strong>
-                    <span class="stat-description">Métodos de escalonamento</span>
+
+                    <span class="stat-description">
+                        Métodos de escalonamento
+                    </span>
+
                 </article>
 
+
                 <article class="stat-card">
+
                     <div class="stat-icon green">◷</div>
-                    <span class="stat-label">Quantum padrão</span>
-                    <strong class="stat-value">15 <small>u.t.</small></strong>
-                    <span class="stat-description">Round Robin</span>
+
+                    <span class="stat-label">
+                        Quantum padrão
+                    </span>
+
+                    <strong class="stat-value">
+                        15 <small>u.t.</small>
+                    </strong>
+
+                    <span class="stat-description">
+                        Round Robin
+                    </span>
+
                 </article>
 
+
                 <article class="stat-card">
+
                     <div class="stat-icon orange">↔</div>
-                    <span class="stat-label">Troca de contexto</span>
-                    <strong class="stat-value">04 <small>u.t.</small></strong>
-                    <span class="stat-description">Valor inicial do Round Robin</span>
+
+                    <span class="stat-label">
+                        Troca de contexto
+                    </span>
+
+                    <strong class="stat-value">
+                        04 <small>u.t.</small>
+                    </strong>
+
+                    <span class="stat-description">
+                        Valor inicial do Round Robin
+                    </span>
+
                 </article>
 
             </section>
 
+
             <!-- ALGORITMOS -->
             <section class="content-section" id="algoritmos">
+
                 <div class="section-heading">
+
                     <div>
                         <h2>Algoritmos de escalonamento</h2>
-                        <p>Selecione um método para iniciar uma simulação.</p>
+
+                        <p>
+                            Selecione um método para iniciar uma simulação.
+                        </p>
                     </div>
+
                 </div>
+
 
                 <div class="algorithm-grid">
 
+                    <!-- SRTF -->
                     <article class="algorithm-card">
+
                         <div class="algorithm-top">
+
                             <span class="algorithm-icon blue">S</span>
-                            <span class="algorithm-tag">PREEMPTIVO</span>
+
+                            <span class="algorithm-tag">
+                                PREEMPTIVO
+                            </span>
+
                         </div>
+
                         <h3>SRTF</h3>
+
                         <p>
                             Prioriza o processo com o menor tempo restante
                             de execução.
                         </p>
-                        <a href="#processos" class="algorithm-link">
-                            Configurar simulação <span>→</span>
+
+                        <a
+                            href="#simulation"
+                            class="algorithm-link"
+                            id="run-srtf"
+                        >
+                            Executar SRTF <span>→</span>
                         </a>
+
                     </article>
 
+
+                    <!-- PRIORIDADE -->
                     <article class="algorithm-card">
+
                         <div class="algorithm-top">
+
                             <span class="algorithm-icon purple">P</span>
-                            <span class="algorithm-tag">PREEMPTIVO</span>
+
+                            <span class="algorithm-tag">
+                                PREEMPTIVO
+                            </span>
+
                         </div>
+
                         <h3>Prioridade</h3>
+
                         <p>
                             Executa o processo de maior prioridade,
                             permitindo interrupções.
                         </p>
+
                         <a href="#processos" class="algorithm-link">
                             Configurar simulação <span>→</span>
                         </a>
+
                     </article>
 
+
+                    <!-- ROUND ROBIN -->
                     <article class="algorithm-card">
+
                         <div class="algorithm-top">
+
                             <span class="algorithm-icon green">R</span>
-                            <span class="algorithm-tag">CIRCULAR</span>
+
+                            <span class="algorithm-tag">
+                                CIRCULAR
+                            </span>
+
                         </div>
+
                         <h3>Round Robin</h3>
+
                         <p>
                             Distribui o tempo da CPU entre os processos
                             utilizando um quantum.
                         </p>
+
                         <a href="#processos" class="algorithm-link">
                             Configurar simulação <span>→</span>
                         </a>
+
                     </article>
 
                 </div>
+
             </section>
+
 
             <!-- PROCESSOS -->
             <section class="content-section" id="processos">
+
                 <div class="section-heading">
+
                     <div>
                         <h2>Conjunto de processos</h2>
-                        <p>Dados iniciais da primeira avaliação.</p>
+
+                        <p>
+                            Dados iniciais da primeira avaliação.
+                        </p>
                     </div>
 
-                    <span class="data-badge">DADOS DA AVALIAÇÃO</span>
+                    <span class="data-badge">
+                        DADOS DA AVALIAÇÃO
+                    </span>
+
                 </div>
 
+
                 <div class="table-container">
+
                     <table>
+
                         <thead>
                             <tr>
                                 <th>PROCESSO</th>
@@ -198,43 +337,183 @@
                                 <th>PRIORIDADE</th>
                             </tr>
                         </thead>
+
                         <tbody>
+
                             <tr>
-                                <td><span class="process-name">T1</span></td>
+                                <td>
+                                    <span class="process-name">T1</span>
+                                </td>
                                 <td>5 u.t.</td>
                                 <td>10 u.t.</td>
-                                <td><span class="priority high">4</span></td>
+                                <td>
+                                    <span class="priority high">4</span>
+                                </td>
                             </tr>
+
                             <tr>
-                                <td><span class="process-name">T2</span></td>
+                                <td>
+                                    <span class="process-name">T2</span>
+                                </td>
                                 <td>15 u.t.</td>
                                 <td>30 u.t.</td>
-                                <td><span class="priority medium">2</span></td>
+                                <td>
+                                    <span class="priority medium">2</span>
+                                </td>
                             </tr>
+
                             <tr>
-                                <td><span class="process-name">T3</span></td>
+                                <td>
+                                    <span class="process-name">T3</span>
+                                </td>
                                 <td>10 u.t.</td>
                                 <td>20 u.t.</td>
-                                <td><span class="priority low">1</span></td>
+                                <td>
+                                    <span class="priority low">1</span>
+                                </td>
                             </tr>
+
                             <tr>
-                                <td><span class="process-name">T4</span></td>
+                                <td>
+                                    <span class="process-name">T4</span>
+                                </td>
                                 <td>0 u.t.</td>
                                 <td>40 u.t.</td>
-                                <td><span class="priority medium">3</span></td>
+                                <td>
+                                    <span class="priority medium">3</span>
+                                </td>
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
+
             </section>
 
+
+            <!-- RESULTADOS DA SIMULAÇÃO SRTF -->
+            <section
+                class="content-section simulation-section"
+                id="simulation"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Resultado da simulação</h2>
+
+                        <p>
+                            Algoritmo: Shortest Remaining Time First (SRTF).
+                        </p>
+
+                    </div>
+
+                    <span class="data-badge">
+                        SRTF
+                    </span>
+
+                </div>
+
+
+                <!-- MÉTRICAS -->
+                <div class="simulation-metrics">
+
+                    <article class="metric-card">
+
+                        <span>Tempo médio de vida</span>
+
+                        <strong id="average-turnaround">
+                            --
+                        </strong>
+
+                        <small>Unidades de tempo</small>
+
+                    </article>
+
+
+                    <article class="metric-card">
+
+                        <span>Tempo médio de espera</span>
+
+                        <strong id="average-waiting">
+                            --
+                        </strong>
+
+                        <small>Unidades de tempo</small>
+
+                    </article>
+
+                </div>
+
+
+                <!-- GRÁFICO DE GANTT -->
+                <div class="result-panel">
+
+                    <h3>Gráfico de Gantt</h3>
+
+                    <p>
+                        Sequência de execução dos processos na CPU.
+                    </p>
+
+                    <div
+                        class="gantt-wrapper"
+                        id="gantt-container"
+                    >
+
+                        <div class="empty-state">
+                            Clique em "Executar SRTF" para iniciar a simulação.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABELA DE RESULTADOS -->
+                <div class="result-panel">
+
+                    <h3>Detalhamento dos processos</h3>
+
+                    <p>
+                        Tempos calculados para cada processo.
+                    </p>
+
+                    <div
+                        class="table-container"
+                        id="results-container"
+                    >
+
+                        <div class="empty-state">
+                            Aguardando simulação.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RODAPÉ -->
             <footer class="footer">
+
                 <span>SchedLab © 2026</span>
+
                 <span>CPU Scheduling Simulator</span>
+
             </footer>
 
         </main>
+
     </div>
 
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="js/main.js"></script>
+
 </body>
+
 </html>
