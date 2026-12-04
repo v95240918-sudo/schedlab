@@ -72,7 +72,9 @@
 }
 
 
-/* GRÁFICO DE GANTT */
+/* =========================================
+   GRÁFICO DE GANTT
+   ========================================= */
 
 .gantt-wrapper {
     overflow-x: auto;
@@ -109,10 +111,31 @@
 
 .gantt-segment strong {
     font-size: 14px;
+    text-align: center;
+    white-space: nowrap;
 }
 
 .gantt-segment span {
     font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* SEGMENTOS COMPACTOS */
+
+.gantt-segment.compact {
+    gap: 0;
+    padding: 2px;
+}
+
+.gantt-segment.compact strong {
+    font-size: 9px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.gantt-segment.compact span {
+    display: none;
 }
 
 
@@ -142,10 +165,23 @@
 }
 
 
-/* LINHA DO TEMPO */
+/* TROCA DE CONTEXTO */
+
+.gantt-segment.context-switch {
+    background: #64748b;
+    border: 1px dashed #cbd5e1;
+}
+
+
+/* =========================================
+   LINHA DO TEMPO
+   ========================================= */
 
 .gantt-timeline {
     position: relative;
+    display: block;
+
+    width: 100%;
     min-width: 650px;
     height: 25px;
     margin-top: 12px;
@@ -156,6 +192,9 @@
 
 .gantt-tick {
     position: absolute;
+    top: 0;
+
+    white-space: nowrap;
     transform: translateX(-50%);
 }
 
@@ -170,7 +209,9 @@
 }
 
 
-/* RESPONSIVIDADE */
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
 
 @media (max-width: 600px) {
 

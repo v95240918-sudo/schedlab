@@ -1,6 +1,7 @@
 
 import { simulateSRTF } from "./algorithms/srtf.js";
 import { simulatePriority } from "./algorithms/priority.js";
+import { simulateRoundRobin } from "./algorithms/roundRobin.js";
 
 import { calculateMetrics } from "./services/metrics.js";
 
@@ -42,12 +43,22 @@ const processes = [
 
 
 // ======================================
+// CONFIGURAÇÕES ROUND ROBIN
+// ======================================
+
+const quantum = 15;
+const contextSwitch = 4;
+
+
+// ======================================
 // ELEMENTOS DA INTERFACE
 // ======================================
 
 const runSRTFButton = document.getElementById("run-srtf");
 
 const runPriorityButton = document.getElementById("run-priority");
+
+const runRoundRobinButton = document.getElementById("run-round-robin");
 
 const ganttContainer = document.getElementById("gantt-container");
 
@@ -143,5 +154,28 @@ if (runPriorityButton) {
 } else {
 
     console.error("Botão de execução Prioridade não encontrado.");
+
+}
+
+
+// Executa Round Robin
+if (runRoundRobinButton) {
+
+    runRoundRobinButton.addEventListener("click", () => {
+
+        executeSimulation(
+            () => simulateRoundRobin(
+                processes,
+                quantum,
+                contextSwitch
+            ),
+            `Algoritmo: Round Robin (Quantum: ${quantum} u.t. | Troca de contexto: ${contextSwitch} u.t.).`
+        );
+
+    });
+
+} else {
+
+    console.error("Botão de execução Round Robin não encontrado.");
 
 }
