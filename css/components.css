@@ -210,8 +210,255 @@
 
 
 /* =========================================
+   GERENCIAMENTO DE PROCESSOS
+   ========================================= */
+
+#processos .result-panel {
+    overflow: visible;
+}
+
+#processos .process-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: end;
+    margin-top: 22px;
+}
+
+#processos .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+#processos .form-group label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#processos input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 13px;
+
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#processos input[type="number"]:focus {
+    border-color: #347fdb;
+    box-shadow: 0 0 0 3px rgba(52, 127, 219, .15);
+}
+
+#processos .process-form-action {
+    grid-column: 1 / -1;
+}
+
+#processos .process-form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#processos .primary-button,
+#processos .secondary-button {
+    min-height: 40px;
+    padding: 0 17px;
+
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+#processos .primary-button {
+    background: #347fdb;
+    border: 1px solid #347fdb;
+    color: white;
+}
+
+#processos .primary-button:hover {
+    background: #2568bd;
+    transform: translateY(-1px);
+}
+
+#processos .secondary-button {
+    background: #26364f;
+    border: 1px solid #40516b;
+    color: #dbeafe;
+}
+
+#processos .secondary-button:hover {
+    background: #344761;
+}
+
+#processos .secondary-button:focus-visible,
+#processos button:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+#processos button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#process-cancel[hidden] {
+    display: none;
+}
+
+#processos .form-message {
+    min-height: 18px;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+#processos .form-message.success {
+    color: #34d399;
+}
+
+#processos .form-message.error {
+    color: #fb7185;
+}
+
+
+/* CONFIGURAÇÕES ROUND ROBIN */
+
+#processos .result-panel:nth-of-type(2) .process-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+/* TABELA DE PROCESSOS */
+
+#processos .table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+#processos table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#processos thead {
+    background: #1b293e;
+}
+
+#processos th {
+    padding: 17px 20px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+#processos td {
+    padding: 17px 20px;
+    border-top: 1px solid var(--border);
+    color: #dbeafe;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+#processos tbody tr {
+    transition: background .2s;
+}
+
+#processos tbody tr:hover {
+    background: rgba(52, 127, 219, .06);
+}
+
+#processos .process-name {
+    color: white;
+    font-weight: 700;
+}
+
+#processos .priority {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 34px;
+    height: 28px;
+    padding: 0 9px;
+
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#processos .priority.high {
+    background: rgba(21, 156, 133, .16);
+    color: #34d399;
+}
+
+#processos .priority.medium {
+    background: rgba(183, 122, 41, .16);
+    color: #fbbf24;
+}
+
+#processos .priority.low {
+    background: rgba(134, 91, 199, .16);
+    color: #c4a5ff;
+}
+
+
+/* AÇÕES DA TABELA */
+
+#processos .process-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#processos .process-actions button {
+    min-height: 32px;
+    padding: 0 11px;
+    font-size: 11px;
+}
+
+#processos .process-actions button[data-action="delete"] {
+    background: rgba(239, 68, 68, .10);
+    border-color: rgba(239, 68, 68, .3);
+    color: #fca5a5;
+}
+
+#processos .process-actions button[data-action="delete"]:hover {
+    background: rgba(239, 68, 68, .22);
+}
+
+
+/* =========================================
    RESPONSIVIDADE
    ========================================= */
+
+@media (max-width: 900px) {
+
+    #processos .process-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
 
 @media (max-width: 600px) {
 
@@ -225,6 +472,28 @@
 
     .gantt-wrapper {
         padding-bottom: 15px;
+    }
+
+    #processos .process-form-grid,
+    #processos .result-panel:nth-of-type(2) .process-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #processos .process-form-action {
+        grid-column: auto;
+    }
+
+    #processos .process-form-buttons {
+        flex-direction: column;
+    }
+
+    #processos .process-form-buttons button {
+        width: 100%;
+    }
+
+    #processos th,
+    #processos td {
+        padding: 13px;
     }
 
 }

@@ -10,7 +10,6 @@
 
     <title>SchedLab | CPU Scheduling Simulator</title>
 
-    <!-- Estilos -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
 </head>
@@ -132,10 +131,10 @@
                         Processos cadastrados
                     </span>
 
-                    <strong class="stat-value">04</strong>
+                    <strong class="stat-value" id="dashboard-process-count">04</strong>
 
                     <span class="stat-description">
-                        Conjunto inicial da avaliação
+                        Conjunto de processos
                     </span>
 
                 </article>
@@ -167,7 +166,7 @@
                     </span>
 
                     <strong class="stat-value">
-                        15 <small>u.t.</small>
+                        <span id="dashboard-quantum">15</span> <small>u.t.</small>
                     </strong>
 
                     <span class="stat-description">
@@ -186,11 +185,11 @@
                     </span>
 
                     <strong class="stat-value">
-                        04 <small>u.t.</small>
+                        <span id="dashboard-context-switch">04</span> <small>u.t.</small>
                     </strong>
 
                     <span class="stat-description">
-                        Valor inicial do Round Robin
+                        Round Robin
                     </span>
 
                 </article>
@@ -313,88 +312,211 @@
             </section>
 
 
-            <!-- PROCESSOS -->
+            <!-- GERENCIAMENTO DE PROCESSOS -->
             <section class="content-section" id="processos">
 
                 <div class="section-heading">
 
                     <div>
-                        <h2>Conjunto de processos</h2>
+                        <h2>Gerenciamento de processos</h2>
 
                         <p>
-                            Dados iniciais da primeira avaliação.
+                            Cadastre, edite e configure os processos da simulação.
                         </p>
                     </div>
 
-                    <span class="data-badge">
-                        DADOS DA AVALIAÇÃO
+                    <span class="data-badge" id="process-count">
+                        04 PROCESSOS
                     </span>
 
                 </div>
 
 
-                <div class="table-container">
+                <!-- FORMULÁRIO DE CADASTRO -->
+                <div class="result-panel">
 
-                    <table>
+                    <h3 id="process-form-title">Novo processo</h3>
 
-                        <thead>
-                            <tr>
-                                <th>PROCESSO</th>
-                                <th>CHEGADA</th>
-                                <th>DURAÇÃO</th>
-                                <th>PRIORIDADE</th>
-                            </tr>
-                        </thead>
+                    <p>
+                        Informe os parâmetros para adicionar um processo à simulação.
+                    </p>
 
-                        <tbody>
+                    <form id="process-form">
 
-                            <tr>
-                                <td>
-                                    <span class="process-name">T1</span>
-                                </td>
-                                <td>5 u.t.</td>
-                                <td>10 u.t.</td>
-                                <td>
-                                    <span class="priority high">4</span>
-                                </td>
-                            </tr>
+                        <div class="process-form-grid">
 
-                            <tr>
-                                <td>
-                                    <span class="process-name">T2</span>
-                                </td>
-                                <td>15 u.t.</td>
-                                <td>30 u.t.</td>
-                                <td>
-                                    <span class="priority medium">2</span>
-                                </td>
-                            </tr>
+                            <div class="form-group">
 
-                            <tr>
-                                <td>
-                                    <span class="process-name">T3</span>
-                                </td>
-                                <td>10 u.t.</td>
-                                <td>20 u.t.</td>
-                                <td>
-                                    <span class="priority low">1</span>
-                                </td>
-                            </tr>
+                                <label for="process-arrival">
+                                    Tempo de chegada
+                                </label>
 
-                            <tr>
-                                <td>
-                                    <span class="process-name">T4</span>
-                                </td>
-                                <td>0 u.t.</td>
-                                <td>40 u.t.</td>
-                                <td>
-                                    <span class="priority medium">3</span>
-                                </td>
-                            </tr>
+                                <input
+                                    type="number"
+                                    id="process-arrival"
+                                    min="0"
+                                    value="0"
+                                    required
+                                >
 
-                        </tbody>
+                            </div>
 
-                    </table>
+
+                            <div class="form-group">
+
+                                <label for="process-burst">
+                                    Tempo de execução
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="process-burst"
+                                    min="1"
+                                    value="10"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="process-priority">
+                                    Prioridade
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="process-priority"
+                                    min="1"
+                                    value="1"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group process-form-action">
+
+                                <label>&nbsp;</label>
+
+                                <div class="process-form-buttons">
+
+                                    <button
+                                        type="submit"
+                                        class="primary-button"
+                                        id="process-submit"
+                                    >
+                                        Adicionar processo
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="secondary-button"
+                                        id="process-cancel"
+                                        hidden
+                                    >
+                                        Cancelar edição
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <p
+                            id="process-form-message"
+                            class="form-message"
+                            aria-live="polite"
+                        ></p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- CONFIGURAÇÕES ROUND ROBIN -->
+                <div class="result-panel">
+
+                    <h3>Configurações do Round Robin</h3>
+
+                    <p>
+                        Defina os parâmetros utilizados pelo algoritmo circular.
+                    </p>
+
+                    <div class="process-form-grid">
+
+                        <div class="form-group">
+
+                            <label for="quantum-input">
+                                Quantum (u.t.)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quantum-input"
+                                min="1"
+                                value="15"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="context-switch-input">
+                                Troca de contexto (u.t.)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="context-switch-input"
+                                min="0"
+                                value="4"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABELA DE PROCESSOS -->
+                <div class="result-panel">
+
+                    <h3>Processos cadastrados</h3>
+
+                    <p>
+                        Visualize e gerencie os processos disponíveis para simulação.
+                    </p>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>PROCESSO</th>
+                                    <th>CHEGADA</th>
+                                    <th>DURAÇÃO</th>
+                                    <th>PRIORIDADE</th>
+                                    <th>AÇÕES</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="process-list-body">
+                                <!-- Preenchido dinamicamente pelo JavaScript -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
 
                 </div>
 
